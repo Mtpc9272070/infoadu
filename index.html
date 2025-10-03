@@ -128,24 +128,20 @@
       const fd = new FormData(form);
       const obj = {};
       for (const [k, v] of fd.entries()) obj[k] = v;
+      // añadir metadatos
       obj.savedAt = new Date().toISOString();
       return obj;
     }
 
     saveBtn.addEventListener('click', () => {
       const data = getFormData();
+      // guardar en localStorage por incoterm para que el profesor pueda completar varios
       const key = 'adu_incoterms_data';
       const existing = JSON.parse(localStorage.getItem(key) || '[]');
       existing.push(data);
       localStorage.setItem(key, JSON.stringify(existing, null, 2));
-      status.textContent = 'Guardado localmente y archivo JSON creado automáticamente.';
-
-      // Generar archivo JSON al guardar
-      const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = (data.incoterm || 'incoterm') + '.json';
-      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      status.textContent = 'Guardado localmente. Puedes descargar o exportar desde aquí.';
+      status.classList.remove('text-red-500');
     });
 
     downloadBtn.addEventListener('click', () => {
@@ -164,6 +160,7 @@
       status.textContent = 'Formulario limpio.';
     });
 
+    // utilidad: cargar los datos guardados si existen
     (function loadSavedList() {
       const key = 'adu_incoterms_data';
       const existing = JSON.parse(localStorage.getItem(key) || '[]');
