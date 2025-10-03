@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Plantilla · Recopilación Incoterms</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 min-h-screen p-6 font-sans">
+  <div class="max-w-4xl mx-auto">
+    <header class="mb-6">
+      <h1 class="text-2xl font-extrabold text-slate-800">Plantilla de Recopilación · Incoterms</h1>
+      <p class="text-sm text-slate-600 mt-1">Rellena esta plantilla junto al profesor para recopilar información real y estructurada sobre cada Incoterm.</p>
+    </header>
+
+    <form id="incotermForm" class="bg-white p-6 rounded-2xl shadow">
+      <section class="mb-4">
+        <h2 class="font-semibold text-slate-700">Datos generales</h2>
+        <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="text-sm text-slate-600">1. Nombre del Incoterm</label>
+            <input name="incoterm" required class="mt-1 w-full p-2 border rounded" placeholder="Ej: FOB" />
+          </div>
+          <div>
+            <label class="text-sm text-slate-600">2. Categoría (ICC)</label>
+            <select name="categoria" required class="mt-1 w-full p-2 border rounded">
+              <option value="">Selecciona...</option>
+              <option value="E">E</option>
+              <option value="F">F</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-4">
+        <h2 class="font-semibold text-slate-700">Uso en negociaciones</h2>
+        <div class="mt-3 space-y-3">
+          <div>
+            <label class="text-sm text-slate-600">3. En qué tipo de operaciones se usa más</label>
+            <textarea name="operaciones" rows="2" class="mt-1 w-full p-2 border rounded" placeholder="Ej: Exportaciones marítimas de café, importación de maquinaria..."></textarea>
+          </div>
+          <div>
+            <label class="text-sm text-slate-600">4. Países / regiones donde se aplica más</label>
+            <input name="regiones" class="mt-1 w-full p-2 border rounded" placeholder="Ej: Caribe, Unión Europea, EE. UU." />
+          </div>
+          <div>
+            <label class="text-sm text-slate-600">5. Sectores o industrias que lo prefieren</label>
+            <input name="sectores" class="mt-1 w-full p-2 border rounded" placeholder="Ej: alimentos, textil, tecnología" />
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-4">
+        <h2 class="font-semibold text-slate-700">Experiencia práctica</h2>
+        <div class="mt-3 space-y-3">
+          <div>
+            <label class="text-sm text-slate-600">6. Ventajas al usar este Incoterm</label>
+            <textarea name="ventajas" rows="2" class="mt-1 w-full p-2 border rounded" placeholder="Lista breve de ventajas"></textarea>
+          </div>
+          <div>
+            <label class="text-sm text-slate-600">7. Riesgos / Desventajas</label>
+            <textarea name="riesgos" rows="2" class="mt-1 w-full p-2 border rounded" placeholder="Lista breve de riesgos"></textarea>
+          </div>
+          <div>
+            <label class="text-sm text-slate-600">8. Ejemplo real (empresa, producto, destino, transporte)</label>
+            <textarea name="ejemplo" rows="2" class="mt-1 w-full p-2 border rounded" placeholder="Describe un caso real con datos concretos si es posible"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-4">
+        <h2 class="font-semibold text-slate-700">Tendencia y análisis</h2>
+        <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="text-sm text-slate-600">9. ¿Usado en?</label>
+            <select name="usoExportImport" class="mt-1 w-full p-2 border rounded">
+              <option value="">Selecciona...</option>
+              <option value="Exportaciones">Exportaciones</option>
+              <option value="Importaciones">Importaciones</option>
+              <option value="Ambos">Ambos</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-sm text-slate-600">10. Uso en aumento o disminución</label>
+            <select name="tendencia" class="mt-1 w-full p-2 border rounded">
+              <option value="">Selecciona...</option>
+              <option value="Aumentando">Aumentando</option>
+              <option value="Disminuyendo">Disminuyendo</option>
+              <option value="Estable">Estable</option>
+            </select>
+          </div>
+        </div>
+        <div class="mt-3">
+          <label class="text-sm text-slate-600">¿Por qué? (breve explicación)</label>
+          <textarea name="porQue" rows="2" class="mt-1 w-full p-2 border rounded" placeholder="Razón de la tendencia según el profesor"></textarea>
+        </div>
+      </section>
+
+      <section class="mb-4">
+        <h2 class="font-semibold text-slate-700">Observaciones adicionales</h2>
+        <div class="mt-3">
+          <textarea name="observaciones" rows="3" class="w-full p-2 border rounded" placeholder="Comentarios libres del profesor"></textarea>
+        </div>
+      </section>
+
+      <div class="flex gap-3 items-center mt-4">
+        <button type="button" id="saveBtn" class="bg-blue-600 text-white px-4 py-2 rounded-lg shadow">Guardar localmente</button>
+        <button type="button" id="downloadBtn" class="bg-green-600 text-white px-4 py-2 rounded-lg shadow">Descargar JSON</button>
+        <button type="button" id="clearBtn" class="bg-gray-200 text-slate-800 px-4 py-2 rounded-lg">Limpiar</button>
+      </div>
+
+      <div id="status" class="mt-4 text-sm text-slate-600"></div>
+    </form>
+
+    <footer class="mt-6 text-xs text-slate-500">Generado para ADUCHAT · Plantilla de recolección de datos | Integrar en tu dashboard para alimentar el módulo de entrenamiento.</footer>
+  </div>
+
+  <script>
+    const form = document.getElementById('incotermForm');
+    const saveBtn = document.getElementById('saveBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const status = document.getElementById('status');
+
+    function getFormData() {
+      const fd = new FormData(form);
+      const obj = {};
+      for (const [k, v] of fd.entries()) obj[k] = v;
+      obj.savedAt = new Date().toISOString();
+      return obj;
+    }
+
+    saveBtn.addEventListener('click', () => {
+      const data = getFormData();
+      const key = 'adu_incoterms_data';
+      const existing = JSON.parse(localStorage.getItem(key) || '[]');
+      existing.push(data);
+      localStorage.setItem(key, JSON.stringify(existing, null, 2));
+      status.textContent = 'Guardado localmente y archivo JSON creado automáticamente.';
+
+      // Generar archivo JSON al guardar
+      const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = (data.incoterm || 'incoterm') + '.json';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    downloadBtn.addEventListener('click', () => {
+      const data = getFormData();
+      const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = (data.incoterm || 'incoterm') + '.json';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      status.textContent = 'Archivo JSON generado para descarga.';
+    });
+
+    clearBtn.addEventListener('click', () => {
+      if (!confirm('¿Borrar todos los campos del formulario?')) return;
+      form.reset();
+      status.textContent = 'Formulario limpio.';
+    });
+
+    (function loadSavedList() {
+      const key = 'adu_incoterms_data';
+      const existing = JSON.parse(localStorage.getItem(key) || '[]');
+      if (existing.length) {
+        status.textContent = existing.length + ' registros guardados localmente. Abre la consola para verlos.';
+        console.log('Registros guardados (adu_incoterms_data):', existing);
+      }
+    })();
+  </script>
+</body>
+</html>
